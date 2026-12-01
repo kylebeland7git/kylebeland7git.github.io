@@ -1,4 +1,3 @@
-
 :root {
     --amethyst-smoke: #a393bf;
     --amethyst-smoke-2: #9882ac;
@@ -203,11 +202,18 @@ footer p {
     text-align: left;
 }
 
-.introduction h6 {
+h6 {
+    margin: 10px 0;
+    color: var(--white);
+    font-size: 1.5rem;
+    white-space: nowrap;
+}
+
+/* Replaces ".introduction h6" - add class="intro-heading" to that h6 */
+.intro-heading {
+    margin: 15px 0;
     font-size: 2.5rem;
     text-align: center;
-    white-space: nowrap;
-    margin: 15px 0;
 }
 
 @media screen and (max-width: 700px) {
@@ -252,12 +258,6 @@ footer p {
     }
 }
 
-h6 {
-    margin: 10px 0;
-    color: var(--white);
-    font-size: 1.5rem;
-    white-space: nowrap;
-}
 
 .cards-intro {
     text-align: center;
@@ -266,14 +266,18 @@ h6 {
 }
 
 .trading-card-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     max-width: 1050px;
     margin: 30px auto;
 }
 
 .trading-card {
     position: relative;
+    box-sizing: border-box;
+    width: 30%;
+    margin: 1.5%;
     background: #f4eee2;
     border: 3px solid #320e3b;
     border-radius: 14px;
@@ -289,6 +293,7 @@ h6 {
 }
 
 .trading-card img {
+    box-sizing: border-box;
     width: 100%;
     height: 250px;
     object-fit: contain;
@@ -314,7 +319,8 @@ h6 {
     padding: 18px;
 }
 
-.card-info h3 {
+/* Replaces ".card-info h3" - add class="card-title" to each card's h3 */
+.card-title {
     color: #320e3b;
     margin: 5px 0 12px;
 }
@@ -356,13 +362,15 @@ h6 {
 }
 
 @media screen and (max-width: 800px) {
-    .trading-card-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .trading-card {
+        width: 45%;
+        margin: 2.5%;
     }
 }
 
 @media screen and (max-width: 550px) {
-    .trading-card-grid {
-        grid-template-columns: 1fr;
+    .trading-card {
+        width: 100%;
+        margin: 12px 0;
     }
 }
